@@ -1,0 +1,126 @@
+📱 Input Methods & How They Work
+
+
+Method 1: Web Interface (Easiest)
+
+
+A. Home Page Prediction Demo
+
+
+On the home page (http://localhost:5000), you'll see:
+
+
+Interactive Input Controls:
+
+
+Tenure Slider (1-72 months)
+
+Drag to set how long the customer has been with the company
+
+How it works: Lower tenure = Higher churn risk
+
+
+Monthly Charge Slider ($20-$120)
+
+Set the customer's monthly bill
+
+How it works: Higher charges = Higher churn risk
+
+
+Contract Type Dropdown
+
+Options: Month-to-Month, One Year, Two Year
+
+How it works: Month-to-Month = Highest risk, Two Year = Lowest risk
+
+
+Internet Service Dropdown
+
+Options: Fiber Optic, DSL, No Service
+
+How it works: Fiber = Lower risk, No Service = Higher risk
+
+
+Online Security Dropdown
+
+Options: Yes, No, No Service
+
+How it works: Having security = Lower risk
+
+
+How to Use:
+
+
+javascript
+// Example customer profile:
+{
+  tenure: 24,           // 24 months
+  monthly_charge: 70,   // $70 per month
+  contract: "One Year", // One-year contract
+  internet_type: "Fiber Optic",
+  online_security: "Yes"
+}
+
+
+Live Example:
+
+
+Low Risk Customer:
+
+Tenure: 48 months
+
+Monthly Charge: $65
+
+Contract: Two Year
+
+Internet: Fiber Optic
+
+Online Security: Yes
+
+Prediction: 15% churn probability
+
+
+High Risk Customer:
+
+
+Tenure: 2 months
+
+Monthly Charge: $95
+
+Contract: Month-to-Month
+
+Internet: DSL
+
+Online Security: No
+
+Prediction: 78% churn probability
+
+
+B. Dashboard Controls
+
+
+On the dashboard (http://localhost:5000/dashboard):
+
+
+1. Model Training Panel
+python
+# Input parameters you can adjust:
+{
+  test_size: 20,        # 20% of data for testing
+  random_state: 42,     # Random seed for reproducibility
+  model_type: "svc"     # Support Vector Classifier
+}
+
+
+2. Feature Importance View
+See which factors most influence churn:
+
+Tenure (95% importance)
+
+Contract Type (88%)
+
+Monthly Charges (82%)
+
+Internet Service (76%)
+
+Payment Method (71%)

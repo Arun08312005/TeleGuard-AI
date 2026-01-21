@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Telecom Churn Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-satellite-dish"></i>
+                <span>Telecom<span class="ai-text">AI</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="{{ url_for('dashboard') }}" class="nav-link"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="{{ url_for('about') }}" class="nav-link active"><i class="fas fa-info-circle"></i> About</a>
+                <a href="{{ url_for('dashboard') }}" class="cta-button">
+                    <i class="fas fa-rocket"></i> Try Demo
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="hero-content">
+            <h1 class="hero-title">About Telecom Churn Predictor</h1>
+            <p class="hero-subtitle">Revolutionizing customer retention with artificial intelligence</p>
+        </div>
+    </section><br>
+
+    <!-- About Content -->
+    <section class="about-content">
+        <div class="container">
+            <div class="about-section">
+                <center><h2><i class="fas fa-bullseye"></i> Our Mission</h2></center><br><br>
+                <p>Our mission is to help telecom companies reduce customer churn through predictive analytics and artificial intelligence. By identifying at-risk customers before they leave, we enable proactive retention strategies that save millions in lost revenue.</p>
+            </div><br><br><br>
+            
+            <center><div class="about-section">
+                <h2><i class="fas fa-brain"></i> Technology Stack</h2><br><br>
+
+                <div class="tech-stack">
+                    <div class="tech-item">
+                        <div class="tech-icon">
+                            <i class="fab fa-python"></i>
+                        </div>
+                        <h3>Backend</h3>
+                        <p>Python, Flask, Scikit-learn, Pandas, NumPy</p>
+                    </div><br>
+                    <div class="tech-item">
+                        <div class="tech-icon">
+                            <i class="fab fa-js"></i>
+                        </div>
+                        <h3>Frontend</h3>
+                        <p>HTML5, CSS3, JavaScript, Chart.js</p>
+                    </div><br>
+                    <div class="tech-item">
+                        <div class="tech-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>AI/ML</h3>
+                        <p>Support Vector Machines, Feature Engineering, Model Training</p>
+                    </div>
+                </div>
+            </div><br><br><br></center>
+            
+            <center><div class="about-section">
+                <h2><i class="fas fa-cogs"></i> How It Works</h2><br><br>
+                <div class="process-steps">
+                    <div class="step">
+                        <div class="step-content">
+                            <h3>1. Data Collection</h3>
+                            <p>Customer data is collected from various sources including billing systems, usage patterns, and customer support interactions.</p>
+                        </div>
+                    </div><br>
+                    <div class="step">
+                        <div class="step-content">
+                            <h3>2. Feature Engineering</h3>
+                            <p>Key features are extracted and transformed to create meaningful inputs for the machine learning model.</p>
+                        </div>
+                    </div><br>
+                    <div class="step">
+                        <div class="step-content">
+                            <h3>3. Model Training</h3>
+                            <p>Support Vector Classifier is trained on historical data to recognize patterns that lead to churn.</p>
+                        </div>
+                    </div><br>
+                    <div class="step">
+                        <div class="step-content">
+                            <h3>4. Prediction & Insights</h3>
+                            <p>The model predicts churn probability and provides actionable insights for customer retention.</p>
+                        </div>
+                    </div>
+                </div>
+            </div></center><br><br><br>
+            
+            <div class="about-section">
+                <center><h2><i class="fas fa-chart-line"></i> Key Features</h2></center><br><br>
+                <div class="features-grid">
+                    <div class="feature">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Real-time Predictions</h3>
+                        <p>Get instant churn predictions for any customer profile.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>Interactive Dashboard</h3>
+                        <p>Visualize churn patterns and model performance.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-cogs"></i>
+                        <h3>Model Training</h3>
+                        <p>Train and fine-tune models with your own data.</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-download"></i>
+                        <h3>Data Export</h3>
+                        <p>Export predictions and reports for further analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section><br><br><br>
+
+    <!-- Team Section -->
+    <center><section class="team-section">
+        <div class="container">
+            <h2 class="section-title">Our <span class="highlight">Team</span></h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>AI Developer</h3>
+                    <p>Machine Learning Specialist</p>
+                </div><br>
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Full Stack Dev</h3>
+                    <p>Web Application Developer</p>
+                </div><br>
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Data Scientist</h3>
+                    <p>Analytics & Visualization</p>
+                </div>
+            </div>
+        </div>
+    </section></center>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-satellite-dish"></i>
+                <span>Telecom<span class="ai-text">AI</span></span>
+            </div>
+            <p>AI-Powered Telecom Churn Prediction System</p>
+            
+            <div class="footer-links">
+                <a href="{{ url_for('index') }}"><i class="fas fa-home"></i> Home</a>
+                <a href="{{ url_for('dashboard') }}"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="{{ url_for('about') }}"><i class="fas fa-info-circle"></i> About</a>
+            </div>
+            
+            <div class="copyright">
+                © 2024 TelecomAI Churn Predictor. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+</body>
+</html>

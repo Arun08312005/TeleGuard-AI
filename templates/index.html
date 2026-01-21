@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telecom Churn Predictor | AI-Powered Analytics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-satellite-dish"></i>
+                <span>Telecom<span class="ai-text">AI</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+                <a href="{{ url_for('dashboard') }}" class="nav-link"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="{{ url_for('about') }}" class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+                <a href="{{ url_for('dashboard') }}" class="cta-button">
+                    <i class="fas fa-rocket"></i> Get Started
+                </a>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title animate-float">
+                    Predict Customer <span class="highlight">Churn</span> with AI
+                </h1>
+                <p class="hero-subtitle">
+                    Advanced machine learning algorithms to identify customers at risk of leaving.
+                    Boost retention rates by up to 30% with predictive analytics.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>87%</h3>
+                        <p>Prediction Accuracy</p>
+                    </div>
+                    <div class="stat">
+                        <h3>45+</h3>
+                        <p>Features Analyzed</p>
+                    </div>
+                    <div class="stat">
+                        <h3>Real-time</h3>
+                        <p>Predictions</p>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="{{ url_for('dashboard') }}" class="btn-primary">
+                        <i class="fas fa-rocket"></i> Launch Dashboard
+                    </a>
+                    <a href="#demo" class="btn-secondary">
+                        <i class="fas fa-play-circle"></i> Live Demo
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="ai-brain">
+                    <div class="neuron"></div>
+                    <div class="neuron"></div>
+                    <div class="neuron"></div>
+                    <div class="neuron"></div>
+                    <div class="data-stream"></div>
+                    <div class="data-stream"></div>
+                    <div class="center-node">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">Powered by <span class="highlight">Advanced AI</span></h2>
+        <p class="section-subtitle">Our platform uses state-of-the-art machine learning algorithms to predict customer behavior</p>
+        
+        <div class="features-grid">
+            <div class="feature-card animate-slide-up">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>Real-time Analytics</h3>
+                <p>Monitor churn probability with live dashboards and interactive visualizations. Get instant insights into customer behavior patterns.</p>
+                <div class="feature-wave"></div>
+            </div>
+            
+            <div class="feature-card animate-slide-up" style="animation-delay: 0.2s;">
+                <div class="feature-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>SVC Machine Learning</h3>
+                <p>Support Vector Classifier algorithm with 87% accuracy in churn prediction. Continuously learns from new data.</p>
+                <div class="feature-wave"></div>
+            </div>
+            
+            <div class="feature-card animate-slide-up" style="animation-delay: 0.4s;">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Fast Predictions</h3>
+                <p>Get instant churn predictions with our optimized backend API. Process thousands of customers in seconds.</p>
+                <div class="feature-wave"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo" id="demo">
+        <h2 class="section-title">Try <span class="highlight">Live Prediction</span></h2>
+        <p class="section-subtitle">Test our AI model with sample customer data</p>
+        
+        <div class="demo-container">
+            <div class="demo-form">
+                <div class="form-group">
+                    <label><i class="fas fa-calendar-alt"></i> Tenure (Months)</label>
+                    <input type="range" id="tenure" min="1" max="72" value="24" class="slider">
+                    <div class="slider-value" id="tenureValue">24 months</div>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-money-bill-wave"></i> Monthly Charge ($)</label>
+                    <input type="range" id="monthlyCharge" min="20" max="120" value="70" class="slider">
+                    <div class="slider-value" id="monthlyChargeValue">$70</div>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-file-contract"></i> Contract Type</label>
+                    <select id="contract" class="select-input">
+                        <option value="Month-to-Month">Month-to-Month</option>
+                        <option value="One Year">One Year</option>
+                        <option value="Two Year">Two Year</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-wifi"></i> Internet Service</label>
+                    <select id="internetType" class="select-input">
+                        <option value="Fiber Optic">Fiber Optic</option>
+                        <option value="DSL">DSL</option>
+                        <option value="No Service">No Service</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-shield-alt"></i> Online Security</label>
+                    <select id="onlineSecurity" class="select-input">
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="No Service">No Service</option>
+                    </select>
+                </div>
+                
+                <button class="btn-predict" id="predictBtn">
+                    <i class="fas fa-bolt"></i> Predict Churn Risk
+                </button>
+                
+                <div class="api-status">
+                    <div class="status-indicator" id="apiStatusIndicator"></div>
+                    <span id="apiStatusText">API Status: Checking...</span>
+                </div>
+            </div>
+            
+            <div class="demo-result">
+                <div class="result-card">
+                    <div class="result-header">
+                        <h3><i class="fas fa-chart-pie"></i> Prediction Result</h3>
+                        <div class="result-timestamp" id="resultTimestamp"></div>
+                    </div>
+                    <div class="result-body">
+                        <div class="risk-meter-container">
+                            <div class="risk-labels">
+                                <span>Low</span>
+                                <span>Medium</span>
+                                <span>High</span>
+                            </div>
+                            <div class="risk-meter">
+                                <div class="meter-fill" id="riskMeter"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="risk-display">
+                            <div class="risk-label" id="riskLabel">Low Risk</div>
+                            <div class="probability" id="probability">Probability: 23%</div>
+                        </div>
+                        
+                        <div class="result-message" id="resultMessage">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Customer likely to stay. No immediate action required.</span>
+                        </div>
+                        
+                        <div class="result-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Confidence:</span>
+                                <span class="detail-value" id="confidenceValue">High</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Model Used:</span>
+                                <span class="detail-value">SVC Classifier</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Features Analyzed:</span>
+                                <span class="detail-value">45+</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="result-visual">
+                    <div class="chart-container">
+                        <canvas id="predictionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <h2 class="section-title">How It <span class="highlight">Works</span></h2>
+        
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Data Collection</h3>
+                    <p>Gather customer data including tenure, charges, services, and demographics</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>AI Processing</h3>
+                    <p>Our SVC model analyzes patterns and calculates churn probability</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Risk Assessment</h3>
+                    <p>Customers are categorized into Low, Medium, or High risk groups</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Actionable Insights</h3>
+                    <p>Get recommendations for retention strategies based on risk level</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-satellite-dish"></i>
+                <span>Telecom<span class="ai-text">AI</span></span>
+            </div>
+            <p>AI-Powered Telecom Churn Prediction System</p>
+            
+            <div class="footer-links">
+                <a href="{{ url_for('index') }}"><i class="fas fa-home"></i> Home</a>
+                <a href="{{ url_for('dashboard') }}"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="{{ url_for('about') }}"><i class="fas fa-info-circle"></i> About</a>
+                <a href="#" id="apiDocsBtn"><i class="fas fa-code"></i> API Docs</a>
+            </div>
+            
+            <div class="social-links">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+            </div>
+            
+            <div class="copyright">
+                © 2024 TelecomAI Churn Predictor. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+    
+    <script>
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Telecom Churn Predictor loaded');
+            checkAPIStatus();
+        });
+    </script>
+</body>
+</html>

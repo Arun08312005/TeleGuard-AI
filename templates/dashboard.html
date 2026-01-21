@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Telecom Churn Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
+</head>
+<body class="dashboard-body">
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-satellite-dish"></i>
+                <span>Telecom<span class="ai-text">AI</span> Dashboard</span>
+            </div>
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="{{ url_for('dashboard') }}" class="nav-link active"><i class="fas fa-chart-line"></i> Dashboard</a>
+                <a href="{{ url_for('about') }}" class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+                <button class="cta-button" id="refreshDashboard">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <h1>Churn Prediction Dashboard</h1>
+            <p>Real-time analytics and model performance monitoring</p>
+        </div>
+        
+        <div class="header-stats">
+            <div class="stat-card animate-pop">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="totalCustomers">7,043</h3>
+                    <p>Total Customers</p>
+                </div>
+                <div class="stat-trend up">
+                    <i class="fas fa-arrow-up"></i> 12%
+                </div>
+            </div>
+            
+            <div class="stat-card animate-pop" style="animation-delay: 0.1s;">
+                <div class="stat-icon" style="background: #f44336;">
+                    <i class="fas fa-user-slash"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="churnRate">26.5%</h3>
+                    <p>Churn Rate</p>
+                </div>
+                <div class="stat-trend down">
+                    <i class="fas fa-arrow-down"></i> 5%
+                </div>
+            </div>
+            
+            <div class="stat-card animate-pop" style="animation-delay: 0.2s;">
+                <div class="stat-icon" style="background: #4CAF50;">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="modelAccuracy">87%</h3>
+                    <p>Model Accuracy</p>
+                </div>
+                <div class="stat-trend up">
+                    <i class="fas fa-arrow-up"></i> 2%
+                </div>
+            </div>
+            
+            <div class="stat-card animate-pop" style="animation-delay: 0.3s;">
+                <div class="stat-icon" style="background: #2196F3;">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="featuresUsed">45</h3>
+                    <p>Features Used</p>
+                </div>
+                <div class="stat-trend">
+                    <i class="fas fa-equals"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard-main">
+        <div class="dashboard-grid">
+            <!-- Model Performance -->
+            <div class="dashboard-card wide animate-slide-left">
+                <div class="card-header">
+                    <h3><i class="fas fa-chart-line"></i> Model Performance Metrics</h3>
+                    <div class="card-controls">
+                        <select id="metricSelector" class="metric-select">
+                            <option value="accuracy">Accuracy</option>
+                            <option value="precision">Precision</option>
+                            <option value="recall">Recall</option>
+                            <option value="f1">F1-Score</option>
+                        </select>
+                        <button class="btn-small" id="exportChart">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Churn Distribution -->
+            <div class="dashboard-card animate-slide-right">
+                <div class="card-header">
+                    <h3><i class="fas fa-pie-chart"></i> Churn Distribution</h3>
+                    <button class="btn-small" id="refreshDistribution">
+                        <i class="fas fa-sync"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Feature Importance -->
+            <div class="dashboard-card animate-slide-left">
+                <div class="card-header">
+                    <h3><i class="fas fa-star"></i> Top Features</h3>
+                </div>
+                <div class="card-body">
+                    <div class="feature-list" id="featureList">
+                        <!-- Features loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Real-time Predictions -->
+            <div class="dashboard-card wide animate-slide-right">
+                <div class="card-header">
+                    <h3><i class="fas fa-bolt"></i> Recent Predictions</h3>
+                    <div class="card-controls">
+                        <button class="btn-small" id="loadPredictions">
+                            <i class="fas fa-sync"></i> Refresh
+                        </button>
+                        <button class="btn-small" id="clearPredictions">
+                            <i class="fas fa-trash"></i> Clear
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="predictions-table-container">
+                        <table class="predictions-table">
+                            <thead>
+                                <tr>
+                                    <th>Customer ID</th>
+                                    <th>Risk Level</th>
+                                    <th>Probability</th>
+                                    <th>Status</th>
+                                    <th>Timestamp</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="predictionsTable">
+                                <!-- Predictions loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Model Training Control -->
+            <div class="dashboard-card animate-slide-up">
+                <div class="card-header">
+                    <h3><i class="fas fa-cogs"></i> Model Controls</h3>
+                </div>
+                <div class="card-body">
+                    <div class="control-panel">
+                        <div class="control-group">
+                            <label><i class="fas fa-robot"></i> Model Type</label>
+                            <select id="modelType" class="control-select">
+                                <option value="svc">SVC (Current)</option>
+                                <option value="random_forest">Random Forest</option>
+                                <option value="xgboost">XGBoost</option>
+                                <option value="neural_network">Neural Network</option>
+                            </select>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label><i class="fas fa-sliders-h"></i> Test Size</label>
+                            <input type="range" id="testSize" min="10" max="40" value="20" class="control-slider">
+                            <div class="slider-value" id="testSizeValue">20%</div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label><i class="fas fa-seedling"></i> Random State</label>
+                            <input type="number" id="randomState" value="42" class="control-input" min="0" max="100">
+                        </div>
+                        
+                        <div class="control-buttons">
+                            <button class="btn-train" id="trainModelBtn">
+                                <i class="fas fa-play"></i> Train Model
+                            </button>
+                            <button class="btn-reset" id="resetModelBtn">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                        
+                        <div class="training-status" id="trainingStatus">
+                            <div class="status-indicator idle"></div>
+                            <span>Model Ready</span>
+                            <div class="training-progress" id="trainingProgress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Visualizations -->
+            <div class="dashboard-card animate-slide-up">
+                <div class="card-header">
+                    <h3><i class="fas fa-images"></i> Visualizations</h3>
+                    <button class="btn-small" id="refreshViz">
+                        <i class="fas fa-sync"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="viz-gallery" id="vizGallery">
+                        <!-- Visualizations loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="info-item">
+                    <i class="fas fa-server"></i>
+                    <span>API Status: <span class="status online" id="apiStatus">Online</span></span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-database"></i>
+                    <span>Last Updated: <span id="lastUpdated">Just now</span></span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Uptime: <span id="uptime">99.9%</span></span>
+                </div>
+            </div>
+            <div class="footer-actions">
+                <button class="btn-export" id="exportDashboard">
+                    <i class="fas fa-download"></i> Export Report
+                </button>
+                <button class="btn-api" id="showApiDocs">
+                    <i class="fas fa-code"></i> API Docs
+                </button>
+                <button class="btn-help" id="showHelp">
+                    <i class="fas fa-question-circle"></i> Help
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p id="loadingMessage">Loading dashboard...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+    
+    <script>
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Dashboard loaded');
+            // Initial data load
+            setTimeout(() => {
+                loadDashboardData();
+            }, 500);
+        });
+    </script>
+</body>
+</html>
